@@ -3,6 +3,13 @@
 [![Paper](https://img.shields.io/badge/Paper-Arxiv-darkred.svg)](https://arxiv.org/pdf/2505.19955)
 [![Data](https://img.shields.io/badge/HuggingFace-Data-FFB000.svg)](https://huggingface.co/datasets/chchenhui/mlrbench-tasks)
 
+> **Harbor parity fork** — this fork's `harbor-parity` branch adds
+> [`parity_runner.py`](parity_runner.py), the script that reproduces the
+> original-side numbers for the Harbor adapter parity experiment
+> ([harbor#1547](https://github.com/harbor-framework/harbor/pull/1547)).
+> See [HARBOR_PARITY.md](HARBOR_PARITY.md) for reproduction steps.
+> Everything else is unchanged upstream code.
+
 ## 💡 Introduction
 **MLR-Bench** is a comprehensive benchmark for evaluating AI agents on open-ended machine learning research. It includes three key components: 
 1. **Benchmark Dataset**: 201 research tasks sourced from NeurIPS, ICLR, and ICML workshops covering diverse ML topics;
