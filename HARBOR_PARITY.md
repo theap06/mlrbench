@@ -33,7 +33,7 @@ Per-task rewards land in `parity_results/<task>/reward.txt` and the aggregate in
 `parity_results/parity_rewards.json`.
 
 > **Note on the currently-reported numbers**: the preliminary 10-task figures in
-> the Harbor PR (original 0.7222 ± 0.0190) predate this script — they were
+> the Harbor PR (original mean 0.7222, single run per task) predate this script — they were
 > generated with an earlier prompt-level reproduction of MLR-Agent. The full
 > 201-task parity will be re-run with this script (which invokes the official
 > `mlrbench.agent.*` stage functions) once a fresh parity API key is issued.
