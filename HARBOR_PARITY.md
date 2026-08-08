@@ -14,6 +14,14 @@ upstream MLR-Bench codebase unchanged, plus:
   in the Harbor PR.
 - [`.env.example`](.env.example) — parity API configuration template.
 
+## Result
+
+Running this script over the **full 201-task benchmark** with `gpt-5.2` as the
+agent model and `anthropic/claude-haiku-4-5` as the judge produced the
+original-side mean of **0.6274** recorded in the Harbor PR (cross-task SEM
+0.0049, range 0.417–0.750; Harbor-side `MlrBenchAgent` under the identical
+model and judge: 0.6417).
+
 ## Reproduce the original-side numbers
 
 ```bash
@@ -23,26 +31,22 @@ pip install litellm openai python-dotenv
 
 cp .env.example .env   # set OPENAI_API_KEY / ANTHROPIC_API_KEY to your parity key
 
-python parity_runner.py --task-ids \
-  iclr2023_bands,iclr2024_bgpt,iclr2025_agenticai,icml2023_spigm,icml2024_alignrl,neurips2023_diffusion,neurips2023_genbio,neurips2024_ssl,neurips2024_math_ai,neurips2024_trl
-# or the full benchmark:
-# python parity_runner.py
+python parity_runner.py --model gpt-5.2 --force-plan       # all 201 tasks
+# useful variants:
+#   --limit 10          sanity subset
+#   --skip-judge        generate papers now, score later
+#   --judge-only        score previously saved papers
 ```
 
 Per-task rewards land in `parity_results/<task>/reward.txt` and the aggregate in
-`parity_results/parity_rewards.json`.
-
-> **Note on the currently-reported numbers**: the preliminary 10-task figures in
-> the Harbor PR (original mean 0.7222, single run per task) predate this script — they were
-> generated with an earlier prompt-level reproduction of MLR-Agent. The full
-> 201-task parity will be re-run with this script (which invokes the official
-> `mlrbench.agent.*` stage functions) once a fresh parity API key is issued.
+`parity_results/parity_rewards.json`. The run is resumable: completed tasks are
+cached and skipped.
 
 ## Configuration
 
 | Setting | Value |
 |---------|-------|
-| Agent model | `gpt-5-mini` (via parity API, `OPENAI_BASE_URL`) |
+| Agent model | `gpt-5.2` (via parity API, `OPENAI_BASE_URL`) |
 | Judge model | `anthropic/claude-haiku-4-5` (9-dimension MLR-Judge rubric) |
 | Reward | `(sum of 9 dimension scores − 9) / 36` → [0, 1] |
 
@@ -50,7 +54,7 @@ Per-task rewards land in `parity_results/<task>/reward.txt` and the aggregate in
 
 Upstream's experiment stage shells out to a coding-agent CLI
 (`claude` / `codex` / `gemini`). The parity API does not provide one, so when no
-coding-agent CLI is on `PATH` the runner substitutes an experimental plan
-written by the upstream LLM client (the Harbor-side `MlrBenchAgent` has the same
-limitation, keeping the comparison fair). All other stages run through the
-official upstream code in this repo.
+coding-agent CLI is on `PATH` (or with `--force-plan`) the runner substitutes an
+experimental plan written by the upstream LLM client (the Harbor-side
+`MlrBenchAgent` has the same limitation, keeping the comparison fair). All other
+stages run through the official upstream code in this repo.
